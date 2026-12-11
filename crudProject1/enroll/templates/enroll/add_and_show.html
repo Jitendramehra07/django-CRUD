@@ -2,7 +2,7 @@
 {% block content %}
  <div class="row">
     <div class="col-sm-4">
-        <h4 clss="text-center alert alert-info">Add New Student</h4>
+        <h4 class="text-center alert alert-info ">Add New Student</h4>
  
      <form action="" method="POST">
          {% csrf_token %}
@@ -10,6 +10,40 @@
         <input type="submit" class="btn btn-success" value="Add">
      </form>
 
+    </div>
+    <div class="col-sm-4">
+      <h4 class="text-center alert alert-info">Show Student Information</h4>
+      {% if student %}
+         <table class="table table-striped">
+   <thead>
+      <tr>
+         <th scope="col">ID</th>
+         <th scope="col">NAME</th>
+         <th scope="col">EMAIL</th>
+         <th scope="col">PASSWORD</th>
+         <th>ACTION</th>
+      </tr>
+   </thead>
+   <tbody>
+      {% for stu in student %}
+      <tr>
+         <th scope="row">{{stu.id}}</th>
+         <td>{{stu.name}}</td>
+         <td>{{stu.email}}</td>
+         <td>{{stu.password}}</td>
+         <td>
+            <a href="#" class="btn btn-warning btn-sm">Edit</a>
+            <a href="#" class="btn btn-danger btn-sm">Delete</a>
+         </td>
+      </tr>
+      {% endfor %}
+   </tbody>
+   </table>
+
+      {% else %}
+      <h4>No Record Found !
+      </h4>
+      {% endif %}
     </div>
  </div>
 {% endblock %}

@@ -19,7 +19,12 @@ from django.urls import path
 
 from enroll import views
 
+
+from django.views.generic.base import RedirectView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('favicon.ico', RedirectView.as_view(url='/static/enroll/images/favicon.ico')),
     path('',views.add_show,name="addandshow"),
+    
 ]
