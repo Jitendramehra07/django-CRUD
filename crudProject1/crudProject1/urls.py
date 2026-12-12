@@ -26,5 +26,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('favicon.ico', RedirectView.as_view(url='/static/enroll/images/favicon.ico')),
     path('',views.add_show,name="addandshow"),
+    path('delete/<int:id>/',views.delete_data,name="delete_data")
     
 ]
