@@ -32,7 +32,7 @@
          <td>{{stu.email}}</td>
          <td>{{stu.password}}</td>
          <td>
-            <a href="#" class="btn btn-warning btn-sm">Edit</a>
+            <a href="{% url 'editData' stu.id %}" class="btn btn-warning btn-sm">Edit</a>
            <form action="{% url 'delete_data' stu.id %}" method="post" class="d-inline">
             {% csrf_token %}
 

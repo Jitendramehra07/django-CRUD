@@ -1,7 +1,7 @@
-from django.shortcuts import render,HttpResponseRedirect
+from django.shortcuts import render
 
 from .forms import StudentRegistration
-
+from django.http import HttpResponseRedirect
 from .models import User
 # Create your views here.
 
@@ -29,7 +29,6 @@ def add_show(request):
     return render(request,'enroll/add_and_show.html',{'form':fm,'student':stu})
 
 #This function will DELETE
-
 def delete_data(request,id):
     #we can also do it from get but we will do it from post using form because it consider more secure
     if request.method == 'POST':
@@ -37,3 +36,15 @@ def delete_data(request,id):
         pi.delete()
         return HttpResponseRedirect('/')
 
+#This function will update/Edit
+def edit_data(request,id):
+    if request.method == 'POST':
+        pi = User.objects.get(pk=id)
+        fm = StudentRegistration(request.POST,instance=pi)
+
+        if fm.is_valid():
+            fm.save()
+    else:
+         pi = User.objects.get(pk=id)
+         fm = StudentRegistration(instance=pi)
+    return render(request,'enroll/update_student.html',{'form':fm})
